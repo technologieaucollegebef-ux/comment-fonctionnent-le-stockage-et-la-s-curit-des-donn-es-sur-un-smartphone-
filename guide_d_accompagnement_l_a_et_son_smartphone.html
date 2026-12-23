@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide d'accompagnement : Léa et son smartphone (OST1i - Stockage et Sécurité)</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Police Google Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Animations douces pour les indices */
+        .hint-content {
+            transition: all 0.3s ease-in-out;
+        }
+        /* Style de la barre de défilement */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- EN-TÊTE PRINCIPAL -->
+    <header class="bg-gradient-to-r from-blue-700 via-indigo-700 to-violet-700 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide uppercase mb-1">
+                        <span>Technologie 5ème</span>
+                        <span>•</span>
+                        <span>OST1i</span>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">
+                        Guide d'accompagnement : Léa et son smartphone
+                    </h1>
+                    <p class="text-blue-100 text-sm mt-0.5">
+                        Tuteur interactif — Comprendre les questions sans jamais donner les réponses !
+                    </p>
+                </div>
+
+                <!-- Barre de progression globale -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 min-w-[240px] border border-white/20">
+                    <div class="flex justify-between items-center text-xs font-semibold mb-1.5">
+                        <span>Ma progression</span>
+                        <span id="progress-text">0 / 21 validées</span>
+                    </div>
+                    <div class="w-full bg-white/20 rounded-full h-2.5 overflow-hidden">
+                        <div id="progress-bar" class="bg-emerald-400 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="text-[11px] text-blue-100" id="progress-percent">0%</span>
+                        <button onclick="openResetModal()" class="text-[11px] underline text-blue-200 hover:text-white transition">
+                            Réinitialiser
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+        <!-- SECTION PROBLÉMATIQUE & RAPPELS -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Problématique de Léa -->
+            <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl shrink-0">
+                        📱
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900 mb-2">La situation de Léa</h2>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-3">
+                            Léa utilise son smartphone pour ses photos, ses applications, sa musique et ses exposés. Aujourd'hui, il affiche :
+                            <span class="inline-block bg-red-50 text-red-700 font-semibold px-2 py-0.5 rounded border border-red-200">
+                                Espace de stockage saturé – 128 Go / 128 Go
+                            </span>.
+                            Ses fichiers sont éparpillés entre la mémoire interne, le cloud et sa carte SD, et elle craint qu'un ami ait fouillé dans ses dossiers personnels.
+                        </p>
+                        <div class="bg-blue-50 border-l-4 border-blue-500 p-3 rounded-r-xl text-sm text-blue-900 font-medium">
+                            <strong>Problématique :</strong> Comment fonctionne le stockage et l'organisation des données dans un système d'information tel qu'un smartphone, et comment le sécuriser efficacement ?
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rappel visuel des unités -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+                        <span class="text-indigo-600">📏</span> Rappel des unités
+                    </h2>
+                    <ul class="space-y-1.5 text-sm text-slate-700">
+                        <li class="flex justify-between items-center py-1 border-b border-slate-100">
+                            <span class="font-medium">1 octet (o / B)</span>
+                            <span class="text-indigo-700 font-semibold bg-indigo-50 px-2 py-0.5 rounded">= 8 bits</span>
+                        </li>
+                        <li class="flex justify-between items-center py-1 border-b border-slate-100">
+                            <span class="font-medium">1 Ko (Kilo-octet)</span>
+                            <span class="text-indigo-700 font-semibold bg-indigo-50 px-2 py-0.5 rounded">= 1 024 octets</span>
+                        </li>
+                        <li class="flex justify-between items-center py-1 border-b border-slate-100">
+                            <span class="font-medium">1 Mo (Méga-octet)</span>
+                            <span class="text-indigo-700 font-semibold bg-indigo-50 px-2 py-0.5 rounded">= 1 024 Ko</span>
+                        </li>
+                        <li class="flex justify-between items-center py-1 border-b border-slate-100">
+                            <span class="font-medium">1 Go (Giga-octet)</span>
+                            <span class="text-indigo-700 font-semibold bg-indigo-50 px-2 py-0.5 rounded">= 1 024 Mo</span>
+                        </li>
+                        <li class="flex justify-between items-center py-1">
+                            <span class="font-medium">1 To (Téra-octet)</span>
+                            <span class="text-indigo-700 font-semibold bg-indigo-50 px-2 py-0.5 rounded">= 1 024 Go</span>
+                        </li>
+                    </ul>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-3 italic">
+                    💡 Astuce : un bit vaut soit 0, soit 1 (langage binaire).
+                </p>
+            </div>
+        </section>
+
+        <!-- OUTIL INTERACTIF : CONVERTISSEUR D'UNITÉS GÉNÉRIQUE -->
+        <section class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl shadow-md p-5 sm:p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                <div>
+                    <h2 class="text-lg font-bold flex items-center gap-2">
+                        <span>🧮</span> Atelier : Comprendre les ordres de grandeur
+                    </h2>
+                    <p class="text-indigo-200 text-xs sm:text-sm">
+                        Teste librement des valeurs pour visualiser les conversions en base 1 024 (ne résout pas les exercices à ta place !).
+                    </p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                <div class="sm:col-span-4">
+                    <label for="conv-value" class="block text-xs font-medium text-indigo-200 mb-1">Valeur à tester</label>
+                    <input id="conv-value" type="number" min="0" step="any" placeholder="Ex : 1 ou 5"
+                           class="w-full px-3 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                </div>
+                <div class="sm:col-span-3">
+                    <label for="conv-from" class="block text-xs font-medium text-indigo-200 mb-1">Unité de départ</label>
+                    <select id="conv-from" class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-white/20 text-white focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                        <option value="bit">bit</option>
+                        <option value="o">octet (o)</option>
+                        <option value="Ko">Kilo-octet (Ko)</option>
+                        <option value="Mo" selected>Méga-octet (Mo)</option>
+                        <option value="Go">Giga-octet (Go)</option>
+                        <option value="To">Téra-octet (To)</option>
+                    </select>
+                </div>
+                <div class="sm:col-span-2 flex justify-center pb-2 text-indigo-300 font-bold text-xl">
+                    ➔
+                </div>
+                <div class="sm:col-span-3">
+                    <label for="conv-to" class="block text-xs font-medium text-indigo-200 mb-1">Unité d'arrivée</label>
+                    <select id="conv-to" class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-white/20 text-white focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                        <option value="bit">bit</option>
+                        <option value="o">octet (o)</option>
+                        <option value="Ko" selected>Kilo-octet (Ko)</option>
+                        <option value="Mo">Méga-octet (Mo)</option>
+                        <option value="Go">Giga-octet (Go)</option>
+                        <option value="To">Téra-octet (To)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mt-4 bg-white/10 rounded-xl p-3.5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span class="text-xs text-indigo-200">Résultat de l'essai :</span>
+                <span id="conv-result" class="font-mono font-bold text-lg text-emerald-300">Saisis un nombre ci-dessus</span>
+            </div>
+        </section>
+
+        <!-- BARRE D'ONGLETS PAR NIVEAU (TAXONOMIE DE BLOOM) -->
+        <nav class="flex flex-wrap gap-2" aria-label="Filtrer par niveau">
+            <button data-filter="all" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition shadow-sm bg-slate-900 text-white">
+                Tout afficher (21)
+            </button>
+            <button data-filter="niv1" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-blue-700 border border-blue-200 hover:bg-blue-50">
+                Niveau 1 : Connaissance (Q1–Q5)
+            </button>
+            <button data-filter="niv2" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-emerald-700 border border-emerald-200 hover:bg-emerald-50">
+                Niveau 2 : Compréhension (Q6–Q10)
+            </button>
+            <button data-filter="niv3" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-amber-700 border border-amber-200 hover:bg-amber-50">
+                Niveau 3 : Application (Q11–Q15)
+            </button>
+            <button data-filter="niv4" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-indigo-700 border border-indigo-200 hover:bg-indigo-50">
+                Niveau 4 : Analyse (Q16–Q20)
+            </button>
+            <button data-filter="bilan" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-violet-700 border border-violet-200 hover:bg-violet-50">
+                Bilan & Synthèse
+            </button>
+        </nav>
+
+        <!-- RAPPEL DE LA RÈGLE SOCRATIQUE -->
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 flex items-center gap-3 text-sm text-amber-900">
+            <span class="text-xl shrink-0">🧭</span>
+            <p>
+                <strong>Comment utiliser ce guide ?</strong> Pour chaque question, clique sur les indices <strong>un par un</strong> seulement si tu es bloqué(e). Utilise la zone <em>Mon brouillon</em> pour écrire ton raisonnement avant de recopier ta réponse sur ta fiche !
+            </p>
+        </div>
+
+        <!-- CONTENEUR DES CARTES DE QUESTIONS -->
+        <section id="questions-container" class="space-y-5">
+            <!-- Généré dynamiquement par JavaScript -->
+        </section>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-500">
+            <p class="font-medium text-slate-700 mb-1">Technologie 5ème — Les objets et les systèmes techniques (OST1i)</p>
+            <p>Tes notes et ta progression sont sauvegardées automatiquement sur cet appareil (aucune donnée n'est envoyée sur Internet).</p>
+        </div>
+    </footer>
+
+    <!-- MODALE DE CONFIRMATION DE RÉINITIALISATION (Sans utiliser confirm()) -->
+    <div id="reset-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Réinitialiser ma progression ?</h3>
+            <p class="text-sm text-slate-600 mb-5">
+                Toutes tes cases cochées « J'ai compris / Fait » et tes brouillons personnels seront effacés de ce navigateur.
+            </p>
+            <div class="flex justify-end gap-3">
+                <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+                    Annuler
+                </button>
+                <button onclick="confirmReset()" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-red-600 hover:bg-red-700 transition">
+                    Oui, tout effacer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // DONNÉES PÉDAGOGIQUES (STRICTEMENT SANS RÉPONSES DIRECTES)
+        // ============================================================
+        const levelStyles = {
+            niv1: {
+                name: "Niveau 1 : Connaissance",
+                badge: "bg-blue-100 text-blue-800 border-blue-200",
+                border: "border-l-blue-500",
+                btnHint: "hover:bg-blue-50 text-blue-700 border-blue-200"
+            },
+            niv2: {
+                name: "Niveau 2 : Compréhension",
+                badge: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                border: "border-l-emerald-500",
+                btnHint: "hover:bg-emerald-50 text-emerald-700 border-emerald-200"
+            },
+            niv3: {
+                name: "Niveau 3 : Application",
+                badge: "bg-amber-100 text-amber-800 border-amber-200",
+                border: "border-l-amber-500",
+                btnHint: "hover:bg-amber-50 text-amber-700 border-amber-200"
+            },
+            niv4: {
+                name: "Niveau 4 : Analyse",
+                badge: "bg-indigo-100 text-indigo-800 border-indigo-200",
+                border: "border-l-indigo-500",
+                btnHint: "hover:bg-indigo-50 text-indigo-700 border-indigo-200"
+            },
+            bilan: {
+                name: "Bilan et Synthèse",
+                badge: "bg-violet-100 text-violet-800 border-violet-200",
+                border: "border-l-violet-500",
+                btnHint: "hover:bg-violet-50 text-violet-700 border-violet-200"
+            }
+        };
+
+        const questions = [
+            // NIVEAU 1 : CONNAISSANCE
+            {
+                id: "q1",
+                code: "Q1",
+                type: "QCU",
+                level: "niv1",
+                statement: "Quelle est la plus petite unité de mesure de quantité d’information manipulée par un ordinateur ou un smartphone ?\nA. L'octet   |   B. Le bit   |   C. Le méga-octet   |   D. Le gigaoctet",
+                hints: [
+                    "On cherche l'unité tout en bas de l'échelle, celle qui ne peut pas être divisée en quelque chose de plus petit.",
+                    "Pense au mot « binaire » (qui signifie 2 valeurs possibles : 0 ou 1). Quel mot du document technique correspond à « binary digit » ?",
+                    "Relis la toute première phrase du rappel des unités : l'unité élémentaire est-elle plus petite que l'octet ?"
+                ]
+            },
+            {
+                id: "q2",
+                code: "Q2",
+                type: "QCM",
+                level: "niv1",
+                statement: "Cochez les éléments qui correspondent à des fichiers stockés sur un smartphone :\n☐ Une photo au format .jpg   ☐ Un dossier nommé « Documents »   ☐ Une musique au format .mp3   ☐ Un composant électronique (processeur)",
+                hints: [
+                    "Attention à ne pas confondre un « fichier » avec ce qui sert à le ranger ou avec une pièce physique du téléphone.",
+                    "Distingue 3 catégories : 1) Un conteneur (une boîte où l'on range), 2) Un élément matériel (que l'on peut toucher dans l'appareil), 3) Un fichier de données (qui porte souvent une extension après un point, comme .jpg ou .mp3).",
+                    "Parmi les 4 propositions, combien ont une extension de format de fichier ?"
+                ]
+            },
+            {
+                id: "q3",
+                code: "Q3",
+                type: "Association",
+                level: "niv1",
+                statement: "Associez chaque extension de fichier à son type de données :\n1. .mp4  →  a. Document texte\n2. .jpg  →  b. Fichier vidéo\n3. .odt  →  c. Image numérique",
+                hints: [
+                    "Une extension (les lettres après le point) indique à l'appareil quel type de contenu se trouve dans le fichier.",
+                    "Pense aux applications que tu utilises : quelle extension s'ouvre avec la galerie photo ? Laquelle avec LibreOffice Writer (traitement de texte) ? Laquelle avec un lecteur vidéo ?",
+                    "Vérifie que chaque numéro (1, 2, 3) est bien relié à une seule lettre différente (a, b, c)."
+                ]
+            },
+            {
+                id: "q4",
+                code: "Q4",
+                type: "QCU",
+                level: "niv1",
+                statement: "Qu'est-ce qu'une arborescence dans un système informatique ?\nA. Une application de retouche photo.\nB. Une structure hiérarchique de dossiers et sous-dossiers pour classer les fichiers.\nC. Un câble de connexion USB.",
+                hints: [
+                    "Dans le mot « arborescence », on reconnaît le mot « arbre ».",
+                    "Imagine les branches d'un arbre réel (un tronc qui se divise en branches, puis en brindilles), ou le rangement de tes classeurs et intercalaires dans un sac.",
+                    "Laquelle des trois propositions parle de classement et d'organisation de fichiers ?"
+                ]
+            },
+            {
+                id: "q5",
+                code: "Q5",
+                type: "QCM",
+                level: "niv1",
+                statement: "Parmi ces propositions, laquelle est une bonne pratique de la cybersécurité ?\n☐ Utiliser le même mot de passe partout.   ☐ Noter son mot de passe sur un post-it collé sur l'écran.   ☐ Activer le verrouillage par code/biométrie.   ☐ Partager son mot de passe avec ses amis.",
+                hints: [
+                    "La cybersécurité vise à empêcher quelqu'un d'autre d'accéder à tes données sans ton autorisation.",
+                    "Demande-toi ce qui arriverait si quelqu'un volait ton téléphone ou regardait par-dessus ton épaule pour chaque proposition.",
+                    "Une seule proposition protège réellement l'accès à l'écran si tu perds ton appareil."
+                ]
+            },
+            // NIVEAU 2 : COMPRÉHENSION
+            {
+                id: "q6",
+                code: "Q6",
+                type: "Question ouverte",
+                level: "niv2",
+                statement: "Expliquez avec vos propres mots la différence entre un bit et un octet.",
+                hints: [
+                    "Tu dois expliquer ce qu'est un bit, ce qu'est un octet, et comment ils sont liés entre eux.",
+                    "Utilise l'analogie de la brique élémentaire (le bit, qui vaut 0 ou 1) et d'un petit bloc/mur composé de plusieurs briques (l'octet). Combien faut-il de bits pour former un octet ?",
+                    "Vérifie que ta phrase contient bien la valeur d'un bit et le nombre exact qui relie bit et octet."
+                ]
+            },
+            {
+                id: "q7",
+                code: "Q7",
+                type: "Calcul guidé",
+                level: "niv2",
+                statement: "Si une photo prise avec le smartphone de Léa pèse 4 Mo, combien de photos de ce type peut-on stocker sur une carte mémoire de 2 Go ? (Rappel : 1 Go = 1 024 Mo). Détailler le calcul.",
+                hints: [
+                    "Tu ne peux pas diviser directement des Go par des Mo : il faut d'abord mettre les deux nombres dans la même unité !",
+                    "Méthode en 2 étapes :\n1) Convertis la capacité de la carte (2 Go) en Mo en utilisant le rappel (1 Go = 1 024 Mo).\n2) Divise ce résultat en Mo par la taille d'une seule photo.",
+                    "Utilise l'atelier de conversion en haut de la page pour vérifier le principe, puis détaille bien tes deux calculs sur ta feuille."
+                ]
+            },
+            {
+                id: "q8",
+                code: "Q8",
+                type: "Question ouverte",
+                level: "niv2",
+                statement: "Quel est le rôle principal d'un système d'information dans le partage d'information entre utilisateurs ?",
+                hints: [
+                    "Un système d'information (comme un smartphone connecté) ne sert pas qu'à « garder » des choses : il permet aussi de les échanger.",
+                    "Liste les grandes actions que l'on peut faire avec une information : la récupérer (collecter), la garder (stocker), la ranger (structurer/traiter) et l'envoyer aux autres (diffuser).",
+                    "Essaie de formuler une phrase claire qui regroupe au moins 3 de ces actions."
+                ]
+            },
+            {
+                id: "q9",
+                code: "Q9",
+                type: "Question ouverte",
+                level: "niv2",
+                statement: "Pourquoi est-il important de structurer ses fichiers dans une arborescence logique plutôt que de tout enregistrer au même endroit ?",
+                hints: [
+                    "Pense au quotidien de Léa qui ne retrouve plus ses fichiers éparpillés.",
+                    "Imagine chercher une paire de chaussettes dans une chambre en complet désordre vs dans une commode avec des tiroirs étiquetés.",
+                    "Dans ta réponse, évoque le temps gagné, la facilité de recherche et le fait d'éviter d'enregistrer deux fois le même fichier (doublons)."
+                ]
+            },
+            {
+                id: "q10",
+                code: "Q10",
+                type: "Définition",
+                level: "niv2",
+                statement: "Définissez brièvement ce qu'est l'usurpation d'identité sur un réseau numérique.",
+                hints: [
+                    "Décompose l'expression en deux mots : « usurper » et « identité ».",
+                    "« Usurper » signifie prendre la place de quelqu'un d'autre sans sa permission. « Identité » en ligne correspond au nom, à la photo de profil, au compte ou au pseudo.",
+                    "Assemble ces deux idées en précisant que c'est fait à l'insu de la personne (souvent dans un but malveillant)."
+                ]
+            },
+            // NIVEAU 3 : APPLICATION
+            {
+                id: "q11",
+                code: "Q11",
+                type: "Schéma",
+                level: "niv3",
+                statement: "Proposez une arborescence de dossiers claire et logique (sur 3 niveaux maximum) pour organiser les fichiers du smartphone de Léa (photos de vacances, cours de technologie, musiques).\nStructure de départ : Smartphone_Lea / photos / ... / cours / multimedia / ...",
+                hints: [
+                    "Il faut respecter la hiérarchie : Niveau 1 (le dossier principal), Niveau 2 (les grandes catégories), Niveau 3 (les sous-dossiers précis).",
+                    "Regarde les mots déjà donnés sur ta fiche : sous « photos », quel sous-dossier ranger ? Au-dessus de « cours », quel nom de matière écrire ? Sous « multimedia », quel type de fichier audio ranger ?",
+                    "Vérifie que les trois éléments demandés dans l'énoncé (photos de vacances, cours de technologie, musiques) ont bien chacun leur place."
+                ]
+            },
+            {
+                id: "q12",
+                code: "Q12",
+                type: "Résolution de problème",
+                level: "niv3",
+                statement: "Léa souhaite envoyer une vidéo de projet de 750 Mo à ses deux camarades via une application de messagerie limitée à 500 Mo par envoi. Quelle solution technique pouvez-vous lui proposer pour partager cette vidéo en respectant les règles de sécurité ?",
+                hints: [
+                    "La vidéo dépasse la taille maximale autorisée par la messagerie : on ne peut pas l'envoyer en pièce jointe directe.",
+                    "Réfléchis à un endroit externe sur Internet où l'on peut déposer un gros fichier (un stockage en ligne / service de transfert éphémère) pour ne copier et n'envoyer qu'un simple lien.",
+                    "N'oublie pas l'aspect sécurité ! Comment éviter que n'importe qui ouvre le lien ? (Pense au mot de passe et à la durée de validité)."
+                ]
+            },
+            {
+                id: "q13",
+                code: "Q13",
+                type: "Règle de sécurité",
+                level: "niv3",
+                statement: "Rédigez une règle de sécurité simple que Léa doit appliquer pour éviter que ses données personnelles soient volées lorsqu'elle se connecte au Wi-Fi public gratuit d'une gare.",
+                hints: [
+                    "Un Wi-Fi public gratuit (gare, café, centre commercial) est ouvert à tout le monde, sans garantie sur qui d'autre est connecté.",
+                    "Un inconnu malveillant peut intercepter ce qui circule sur ce réseau s'il n'y a pas de protection. Quelles informations sensibles (mots de passe, paiements) ne faut-il pas saisir ?",
+                    "Tu peux aussi penser aux outils qui chiffrent la connexion (comme un VPN) ou à l'utilisation des sites sécurisés (HTTPS)."
+                ]
+            },
+            {
+                id: "q14",
+                code: "Q14",
+                type: "Citoyenneté numérique",
+                level: "niv3",
+                statement: "Léa souhaite réutiliser une image trouvée sur Internet pour son exposé de technologie. Indiquez la règle de respect de la propriété intellectuelle qu'elle doit impérativement appliquer.",
+                hints: [
+                    "Une image trouvée sur Internet n'est pas « libre » par défaut : quelqu'un l'a créée, dessinée ou photographiée.",
+                    "Que doit-on vérifier avant d'utiliser la création de quelqu'un d'autre ? (Pense aux droits d'auteur / licences).",
+                    "Et par respect pour le créateur, quelles informations faut-il obligatoirement écrire sous l'image dans son exposé ?"
+                ]
+            },
+            {
+                id: "q15",
+                code: "Q15",
+                type: "Calcul guidé",
+                level: "niv3",
+                statement: "Calculez l'espace restant sur le smartphone de Léa sachant qu'il a une capacité totale de 64 Go, que ses photos occupent 24 Go, ses applications 18 Go et sa musique 12 Go.",
+                hints: [
+                    "Toutes les valeurs sont déjà en Go : pas besoin de conversion ici !",
+                    "Méthode en 2 étapes :\n1) Additionne d'abord tous les éléments qui prennent de la place (photos + applications + musique).\n2) Soustrais ce total de la capacité maximale du téléphone (64 Go).",
+                    "Vérifie que ton résultat final est plus petit que 64 Go et n'oublie pas d'écrire l'unité (Go)."
+                ]
+            },
+            // NIVEAU 4 : ANALYSE
+            {
+                id: "q16",
+                code: "Q16",
+                type: "Analyse",
+                level: "niv4",
+                statement: "Le smartphone de Léa affiche un message de saturation alors qu'elle vient de supprimer toutes ses applications de jeux (qui pesaient 15 Go). Pourtant, l'espace libre n'a augmenté que de 2 Go. Analysez ce dysfonctionnement et expliquez où se trouvent probablement les données restantes.",
+                hints: [
+                    "Quand on désinstalle une application, tout ne disparaît pas forcément immédiatement de la mémoire.",
+                    "Réfléchis à tout ce que les applications et le système laissent derrière eux : fichiers temporaires, cache des applications, éléments restés dans la corbeille, mises à jour système en attente...",
+                    "Rédige ta réponse en citant au moins deux types de données « cachées » ou résiduelles qui peuvent occuper les gigaoctets manquants."
+                ]
+            },
+            {
+                id: "q17",
+                code: "Q17",
+                type: "Comparaison",
+                level: "niv4",
+                statement: "Comparez le stockage local sur la mémoire interne d'un smartphone et le stockage distant sur un Cloud. Donnez un avantage et un inconvénient pour chacun.",
+                hints: [
+                    "Pense d'abord à l'accès : as-tu besoin d'Internet pour ouvrir un fichier en stockage local ? Et sur le Cloud ?",
+                    "Pense ensuite aux risques : que se passe-t-il si le téléphone est cassé ou volé (local) ? Qui garde tes données si elles sont sur des serveurs distants (confidentialité, piratage) ?",
+                    "Vérifie que tu as bien rempli les 4 éléments demandés : 1 avantage local, 1 inconvénient local, 1 avantage Cloud, 1 inconvénient Cloud."
+                ]
+            },
+            {
+                id: "q18",
+                code: "Q18",
+                type: "Analyse & Citoyenneté",
+                level: "niv4",
+                statement: "Un camarade de classe envoie un message insultant à Léa sur un réseau social en se faisant passer pour un autre élève (usurpation d'identité). Analysez les impacts de cette cyberviolence et citez deux actions immédiates que Léa doit entreprendre.",
+                hints: [
+                    "Pour les impacts, réfléchis à ce que peut ressentir la victime : sur le plan émotionnel/psychologique, sur sa réputation auprès des autres, sur son isolement.",
+                    "Pour les actions immédiates : vaut-il mieux répondre à chaud et s'énerver, ou garder des preuves (comment ?) et demander de l'aide (à qui ?) ?",
+                    "Vérifie que tu as bien distingué : les impacts (conséquences) et deux actions concrètes à faire immédiatement."
+                ]
+            },
+            {
+                id: "q19",
+                code: "Q19",
+                type: "Justification",
+                level: "niv4",
+                statement: "Justifiez l'affirmation suivante : « Compresser un fichier vidéo avant de le stocker ou de le partager permet d'optimiser le système d'information. »",
+                hints: [
+                    "Que signifie « compresser » un fichier ? Quel est l'effet direct sur sa taille en octets ?",
+                    "Si le fichier est plus léger, qu'est-ce que cela change pour : 1) la place qu'il prend sur le téléphone ou le serveur, 2) le temps d'envoi sur le réseau Internet ?",
+                    "Construis ta justification en reliant la réduction de la taille au gain d'espace et de rapidité de transfert."
+                ]
+            },
+            {
+                id: "q20",
+                code: "Q20",
+                type: "Synthèse stratégique",
+                level: "niv4",
+                statement: "Proposez une stratégie globale d'optimisation et de sécurisation pour que Léa ne rencontre plus de problème de saturation ni de piratage sur son smartphone.",
+                hints: [
+                    "Pour ne rien oublier, sépare ta réponse en deux grands axes.",
+                    "Axe 1 — Optimisation du stockage (contre la saturation) : tri régulier, arborescence, vider le cache/la corbeille, sauvegarder les gros fichiers ailleurs (Cloud).\nAxe 2 — Sécurisation (contre le piratage) : mots de passe robustes, verrouillage, vigilance face aux liens suspects.",
+                    "Vérifie que tu donnes des conseils concrets et applicables au quotidien pour chacun des deux axes."
+                ]
+            },
+            // BILAN ET SYNTHÈSE
+            {
+                id: "bilan1",
+                code: "Bilan",
+                type: "Texte à trous",
+                level: "bilan",
+                statement: "Complétez le texte de synthèse avec les mots suivants : octet, arborescence, sécurité, bit, partage, cloud.\n\n« Un système d'information repose sur le traitement et le stockage de données. L'unité de base est le _________, tandis que l'unité usuelle est l'_________ et ses multiples (Ko, Mo, Go). Pour retrouver facilement ses fichiers sur un smartphone ou un ordinateur, il est indispensable de les classer dans une _________ rigoureuse. Le _________ de documents et l'utilisation de services en ligne nécessitent de respecter les règles de propriété intellectuelle et de _________ pour se prémunir contre la cyberviolence et le piratage. »",
+                hints: [
+                    "Lis d'abord la phrase entière et repère les indices grammaticaux : « le ____ » (masculin singulier), « l'____ » (commence par une voyelle !), « une ____ » (féminin singulier).",
+                    "Aide sur le sens des mots de la liste :\n• bit : l'unité élémentaire (0 ou 1)\n• octet : groupe de 8 bits\n• arborescence : organisation en dossiers\n• partage : action d'envoyer ou diffuser à d'autres\n• sécurité : protection contre les risques et piratages\n• cloud : stockage distant en ligne",
+                    "Relis tout le paragraphe à voix basse une fois complété pour vérifier que chaque phrase a bien du sens."
+                ]
+            }
+        ];
+
+        // ============================================================
+        // GESTION DE L'ÉTAT LOCAL (LOCALSTORAGE)
+        // ============================================================
+        const STORAGE_KEY = "lea_ost1i_guide_state_v1";
+
+        let state = {
+            completed: {}, // { q1: true, ... }
+            notes: {}      // { q1: "mon brouillon...", ... }
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state.completed = parsed.completed || {};
+                    state.notes = parsed.notes || {};
+                }
+            } catch (e) {
+                console.warn("Impossible de charger la sauvegarde locale:", e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn("Impossible de sauvegarder localement:", e);
+            }
+        }
+
+        // ============================================================
+        // RENDU DES CARTES DE QUESTIONS
+        // ============================================================
+        let currentFilter = "all";
+
+        function renderQuestions() {
+            const container = document.getElementById("questions-container");
+            container.innerHTML = "";
+
+            const filtered = currentFilter === "all"
+                ? questions
+                : questions.filter(q => q.level === currentFilter);
+
+            filtered.forEach(q => {
+                const style = levelStyles[q.level];
+                const isDone = !!state.completed[q.id];
+                const noteValue = state.notes[q.id] || "";
+
+                const card = document.createElement("article");
+                card.className = `bg-white rounded-2xl shadow-sm border border-slate-200 border-l-4 ${style.border} p-5 sm:p-6 transition hover:shadow-md`;
+                card.id = `card-${q.id}`;
+
+                card.innerHTML = `
+                    <!-- En-tête de la carte -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold border ${style.badge}">
+                                ${q.code}
+                            </span>
+                            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+                                ${style.name} • ${q.type}
+                            </span>
+                        </div>
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl border transition ${isDone ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'}">
+                            <input type="checkbox" class="w-4 h-4 accent-emerald-600 rounded"
+                                   ${isDone ? "checked" : ""}
+                                   onchange="toggleCompleted('${q.id}', this.checked)">
+                            <span class="text-xs font-semibold">${isDone ? "J'ai compris / Fait ✓" : "J'ai compris / Fait"}</span>
+                        </label>
+                    </div>
+
+                    <!-- Énoncé -->
+                    <div class="text-slate-900 font-medium text-sm sm:text-base leading-relaxed whitespace-pre-line mb-4">
+                        ${escapeHtml(q.statement)}
+                    </div>
+
+                    <!-- Boutons d'indices progressifs -->
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <button type="button" onclick="toggleHint('${q.id}', 0)" id="btn-hint-${q.id}-0"
+                                class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 transition ${style.btnHint}">
+                            💡 Indice 1 : Comprendre
+                        </button>
+                        <button type="button" onclick="toggleHint('${q.id}', 1)" id="btn-hint-${q.id}-1"
+                                class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 transition ${style.btnHint}">
+                            🛠️ Indice 2 : Coup de pouce
+                        </button>
+                        <button type="button" onclick="toggleHint('${q.id}', 2)" id="btn-hint-${q.id}-2"
+                                class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 transition ${style.btnHint}">
+                            🔍 Indice 3 : Auto-vérification
+                        </button>
+                    </div>
+
+                    <!-- Conteneurs des indices (cachés par défaut) -->
+                    <div class="space-y-2 mb-4">
+                        ${q.hints.map((h, idx) => `
+                            <div id="hint-${q.id}-${idx}" class="hidden hint-content rounded-xl p-3 text-xs sm:text-sm whitespace-pre-line border ${
+                                idx === 0 ? 'bg-blue-50/70 border-blue-200 text-blue-900' :
+                                idx === 1 ? 'bg-amber-50/70 border-amber-200 text-amber-900' :
+                                'bg-emerald-50/70 border-emerald-200 text-emerald-900'
+                            }">
+                                <strong class="block mb-0.5">${
+                                    idx === 0 ? "Indice 1 — Reformulation / Comprendre la question :" :
+                                    idx === 1 ? "Indice 2 — Coup de pouce / Méthode ou vocabulaire :" :
+                                    "Indice 3 — Question pour réfléchir / Auto-vérification :"
+                                }</strong>
+                                ${escapeHtml(h)}
+                            </div>
+                        `).join("")}
+                    </div>
+
+                    <!-- Zone de brouillon personnelle -->
+                    <div class="pt-3 border-t border-slate-100">
+                        <label for="note-${q.id}" class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1.5">
+                            <span>📝 Mon brouillon / Mon raisonnement (sauvegardé automatiquement)</span>
+                            <span id="saved-${q.id}" class="text-emerald-600 opacity-0 transition-opacity">Enregistré ✓</span>
+                        </label>
+                        <textarea id="note-${q.id}" rows="2"
+                                  placeholder="Écris ici tes idées, tes étapes de calcul ou ta reformulation..."
+                                  oninput="updateNote('${q.id}', this.value)"
+                                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400 transition resize-y">${escapeHtml(noteValue)}</textarea>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // ============================================================
+        // INTERACTIONS
+        // ============================================================
+        function toggleHint(qId, idx) {
+            const el = document.getElementById(`hint-${qId}-${idx}`);
+            const btn = document.getElementById(`btn-hint-${qId}-${idx}`);
+            if (!el) return;
+            const isHidden = el.classList.contains("hidden");
+            if (isHidden) {
+                el.classList.remove("hidden");
+                btn.classList.add("ring-2", "ring-offset-1", "ring-indigo-300", "font-bold");
+            } else {
+                el.classList.add("hidden");
+                btn.classList.remove("ring-2", "ring-offset-1", "ring-indigo-300", "font-bold");
+            }
+        }
+
+        function toggleCompleted(qId, checked) {
+            state.completed[qId] = checked;
+            saveState();
+            updateProgress();
+            renderQuestions();
+        }
+
+        let saveTimers = {};
+        function updateNote(qId, value) {
+            state.notes[qId] = value;
+            saveState();
+            const badge = document.getElementById(`saved-${qId}`);
+            if (badge) {
+                badge.classList.remove("opacity-0");
+                clearTimeout(saveTimers[qId]);
+                saveTimers[qId] = setTimeout(() => {
+                    badge.classList.add("opacity-0");
+                }, 1200);
+            }
+        }
+
+        function updateProgress() {
+            const total = questions.length;
+            const done = questions.filter(q => state.completed[q.id]).length;
+            const percent = Math.round((done / total) * 100);
+
+            document.getElementById("progress-text").textContent = `${done} / ${total} validées`;
+            document.getElementById("progress-bar").style.width = `${percent}%`;
+            document.getElementById("progress-percent").textContent = `${percent}%`;
+        }
+
+        // Filtrage par onglets
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                currentFilter = btn.dataset.filter;
+                document.querySelectorAll(".tab-btn").forEach(b => {
+                    b.classList.remove("bg-slate-900", "text-white", "shadow-sm");
+                    b.classList.add("bg-white");
+                });
+                btn.classList.remove("bg-white");
+                btn.classList.add("bg-slate-900", "text-white", "shadow-sm");
+                renderQuestions();
+            });
+        });
+
+        // Modale de réinitialisation
+        function openResetModal() {
+            const m = document.getElementById("reset-modal");
+            m.classList.remove("hidden");
+            m.classList.add("flex");
+        }
+        function closeResetModal() {
+            const m = document.getElementById("reset-modal");
+            m.classList.add("hidden");
+            m.classList.remove("flex");
+        }
+        function confirmReset() {
+            state = { completed: {}, notes: {} };
+            saveState();
+            updateProgress();
+            renderQuestions();
+            closeResetModal();
+        }
+
+        // ============================================================
+        // CONVERTISSEUR D'UNITÉS GÉNÉRIQUE (BASE 1 024)
+        // ============================================================
+        const unitInBits = {
+            bit: 1,
+            o: 8,
+            Ko: 8 * 1024,
+            Mo: 8 * 1024 * 1024,
+            Go: 8 * 1024 * 1024 * 1024,
+            To: 8 * 1024 * 1024 * 1024 * 1024
+        };
+
+        function calculateConversion() {
+            const valStr = document.getElementById("conv-value").value;
+            const from = document.getElementById("conv-from").value;
+            const to = document.getElementById("conv-to").value;
+            const out = document.getElementById("conv-result");
+
+            if (valStr === "" || isNaN(parseFloat(valStr))) {
+                out.textContent = "Saisis un nombre ci-dessus";
+                return;
+            }
+            const val = parseFloat(valStr);
+            if (val < 0) {
+                out.textContent = "Saisis une valeur positive";
+                return;
+            }
+            const bits = val * unitInBits[from];
+            const res = bits / unitInBits[to];
+
+            let formatted;
+            if (res === 0) {
+                formatted = "0";
+            } else if (res >= 1000000 || res < 0.0001) {
+                formatted = res.toExponential(3).replace(".", ",");
+            } else {
+                formatted = Number(res.toFixed(4)).toLocaleString("fr-FR");
+            }
+            out.textContent = `${val.toLocaleString("fr-FR")} ${from} = ${formatted} ${to}`;
+        }
+
+        document.getElementById("conv-value").addEventListener("input", calculateConversion);
+        document.getElementById("conv-from").addEventListener("change", calculateConversion);
+        document.getElementById("conv-to").addEventListener("change", calculateConversion);
+
+        // Initialisation
+        window.onload = function () {
+            loadState();
+            updateProgress();
+            renderQuestions();
+        };
+    </script>
+</body>
+</html>
